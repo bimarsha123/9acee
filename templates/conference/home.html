@@ -1,0 +1,861 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}9ACEE – 9th Asia Conference on Earthquake Engineering{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Slider Styles */
+.slider-container { position: relative; width: 100%; overflow: hidden; }
+.slider { position: relative; width: 100%; }
+.slide { display: none; position: relative; width: 100%; }
+.slide.active { display: block; }
+.slide img { width: 100%; height: 500px; object-fit: cover; }
+.slide-content { 
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    right: 0; 
+    padding: 30px; 
+    background: linear-gradient(transparent, rgba(0,0,0,0.8)); 
+    color: white; 
+}
+.slide-content h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+.slider-nav { 
+    position: absolute; 
+    bottom: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    display: flex; 
+    gap: 10px; 
+    z-index: 10; 
+}
+.slider-dot { 
+    width: 12px; 
+    height: 12px; 
+    border-radius: 50%; 
+    background-color: rgba(255,255,255,0.5); 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+}
+.slider-dot.active { background-color: #fff; width: 30px; border-radius: 6px; }
+.slider-arrows { display: none; }
+@media (max-width: 768px) {
+    .slide img { height: 300px; }
+    .slide-content { padding: 16px 12px 60px 12px; }
+    .slide-content h2 { font-size: 1.1rem; }
+}
+
+/* Timeline Styles */
+.timeline-section { padding: 60px 20px; background-color: #fff; }
+.timeline-container { max-width: 1400px; margin: 0 auto; position: relative; }
+.timeline-line { position: absolute; top: 30px; left: 0; right: 0; height: 4px; background: linear-gradient(to right, #0072ff 0%, #0072ff 33%, #00c853 33%, #00c853 66%, #ff9800 66%, #ff9800 100%); }
+.timeline-items { display: flex; justify-content: space-between; position: relative; flex-wrap: wrap; }
+.timeline-item { flex: 1; min-width: 140px; text-align: center; padding: 0 10px; }
+.timeline-dot { width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 20px; position: relative; z-index: 2; }
+.timeline-dot.submission { background-color: #0072ff; }
+.timeline-dot.registration { background-color: #00c853; }
+.timeline-dot.conference { background-color: #ff9800; }
+.timeline-item h3 { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 8px; line-height: 1.4; }
+.timeline-item p { font-size: 14px; color: #0072ff; margin: 0; font-weight: 600; }
+
+@media (max-width: 768px) {
+    .timeline-section { padding: 40px 16px; }
+    .timeline-container { position: relative; padding-left: 32px; }
+    .timeline-line { position: absolute; left: 8px; top: 0; bottom: 0; width: 3px; height: 100%; background: linear-gradient(to bottom, #0072ff, #ff9800) !important; border-radius: 3px; }
+    .timeline-items { flex-direction: column !important; gap: 0 !important; }
+    .timeline-item { flex: unset !important; min-width: unset !important; text-align: left !important; padding: 0 0 24px 20px !important; position: relative; }
+    .timeline-item:last-child { padding-bottom: 0 !important; }
+    .timeline-dot { position: absolute !important; left: -20px !important; top: 3px !important; margin: 0 !important; width: 14px !important; height: 14px !important; border: 2px solid #fff !important; }
+}
+
+/* Registration Buttons */
+.reg-btn { 
+    background: linear-gradient(135deg, #00c6ff, #0072ff); 
+    color: #fff; 
+    padding: 12px 24px; 
+    border-radius: 10px; 
+    font-weight: 600; 
+    transition: all 0.3s ease; 
+    text-decoration: none; 
+    display: inline-block;
+}
+.reg-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.3); }
+
+/* Organizers */
+.org-circle { 
+    width: 120px; 
+    height: 120px; 
+    border-radius: 50%; 
+    background: #fff; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    margin: 0 auto 8px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    border: 3px solid #f0f0f0;
+}
+.org-circle:hover { transform: scale(1.08); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+.org-circle img { max-width: 80%; max-height: 80%; object-fit: contain; }
+
+@media (max-width: 768px) {
+    .org-circle { width: 80px; height: 80px; }
+}
+
+/* Keynote Speakers Grid */
+.keynote-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+@media (max-width: 1024px) {
+    .keynote-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+    .keynote-grid { grid-template-columns: 1fr; }
+}
+
+.keynote-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.keynote-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+.keynote-card .photo {
+    height: 200px;
+    background: linear-gradient(135deg, #1565c0, #1976d2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.keynote-card .photo .initials {
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+}
+.keynote-card .info {
+    padding: 20px;
+    text-align: center;
+}
+.keynote-card .info h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a365d;
+    margin-bottom: 4px;
+}
+.keynote-card .info .title {
+    font-size: 0.85rem;
+    color: #0072ff;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.keynote-card .info .affiliation {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 12px;
+}
+.keynote-card .info .links {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+.keynote-card .info .links a {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    background: #f0f7ff;
+    color: #0072ff;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.keynote-card .info .links a:hover {
+    background: #0072ff;
+    color: white;
+}
+
+/* Invited Speakers Carousel */
+.invited-carousel-container {
+    overflow: hidden;
+    position: relative;
+}
+.invited-carousel {
+    display: flex;
+    gap: 20px;
+    animation: scroll-left 40s linear infinite;
+}
+.invited-carousel:hover {
+    animation-play-state: paused;
+}
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.invited-speaker-card {
+    flex-shrink: 0;
+    width: 180px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.invited-speaker-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.invited-speaker-card .photo {
+    height: 140px;
+    background: linear-gradient(135deg, #00c853, #69f0ae);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.invited-speaker-card .photo .initials {
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.invited-speaker-card .info {
+    padding: 12px;
+    text-align: center;
+}
+.invited-speaker-card .info h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a365d;
+    margin-bottom: 2px;
+}
+.invited-speaker-card .info p {
+    font-size: 0.7rem;
+    color: #666;
+}
+
+/* Logo Carousel */
+.logo-carousel-container {
+    overflow: hidden;
+    background: #f8fafc;
+    padding: 20px 0;
+}
+.logo-carousel {
+    display: flex;
+    gap: 40px;
+    animation: scroll-left 30s linear infinite;
+}
+.logo-carousel:hover {
+    animation-play-state: paused;
+}
+.logo-item {
+    flex-shrink: 0;
+    width: 150px;
+    height: 80px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-weight: bold;
+    color: #1a365d;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Slider -->
+<div class="slider-container">
+    <div class="slider" id="slider">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?w=1600" alt="Boudhanath Stupa">
+            <div class="slide-content">
+                <h2>Boudhanath Stupa, UNESCO World Heritage Site</h2>
+                <p>Kathmandu, Nepal – Host city of 9ACEE</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600" alt="Conference Meeting">
+            <div class="slide-content">
+                <h2>9ACEE Joint Meeting of Organizing, Advisory, and Technical Committee</h2>
+                <p>Led by NDRRMA</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?w=1600" alt="Pashupatinath Temple">
+            <div class="slide-content">
+                <h2>Sacred Hindu Temple of Lord Shiva</h2>
+                <p>Kathmandu, Nepal's cultural and historical capital</p>
+            </div>
+        </div>
+    </div>
+    <div class="slider-nav" id="slider-nav">
+        <div class="slider-dot active" data-index="0"></div>
+        <div class="slider-dot" data-index="1"></div>
+        <div class="slider-dot" data-index="2"></div>
+    </div>
+</div>
+
+<!-- Registration Buttons -->
+<div style="background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 20px;">
+    <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-4">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSee6gHYV0AtwkEAcRZ0-snvKXUaVRoNWZDy7FFKyVRga3Q23g/viewform" target="_blank" class="reg-btn">
+            Full-Registration Form
+        </a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScPZK5oerPBvMU8s7x_aeNdoAtXIyDX0E9fx6kdQKS9KeRHnA/viewform" target="_blank" class="reg-btn">
+            Extended Abstract Submission
+        </a>
+    </div>
+</div>
+
+<!-- Conference Theme Banner -->
+<div class="bg-conference-blue text-white text-center py-6">
+    <h2 class="text-2xl md:text-3xl font-bold mb-2">Risk to Resilience: Linking Science to the People</h2>
+    <p class="text-lg opacity-90">4<sup>th</sup> – 6<sup>th</sup> May 2026 | Kathmandu, Nepal</p>
+</div>
+
+<!-- Organizers Section -->
+<div class="py-12 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-center text-2xl font-bold text-conference-dark mb-8">Conference Organizers & Sponsors</h2>
+        <div class="flex flex-wrap justify-center items-start gap-6">
+            <!-- NDRRMA -->
+            <div class="text-center">
+                <p class="text-xs font-semibold text-conference-blue mb-2 uppercase tracking-wide">Organizer</p>
+                <a href="https://ndrrma.gov.np/" target="_blank">
+                    <div class="org-circle">
+                        <div class="w-12 h-12 bg-conference-blue rounded-lg flex items-center justify-center text-white font-bold text-lg">NDRRMA</div>
+                    </div>
+                </a>
+                <p class="font-semibold text-conference-dark text-sm">NDRRMA</p>
+            </div>
+            
+            <!-- NAST -->
+            <div class="text-center">
+                <p class="text-xs font-semibold text-green-600 mb-2 uppercase tracking-wide">Co-Organizer</p>
+                <a href="https://nast.gov.np/" target="_blank">
+                    <div class="org-circle">
+                        <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">NAST</div>
+                    </div>
+                </a>
+                <p class="font-semibold text-conference-dark text-sm">NAST</p>
+            </div>
+            
+            <!-- ACEE -->
+            <div class="text-center">
+                <p class="text-xs font-semibold text-conference-gold mb-2 uppercase tracking-wide">Co-Organizer</p>
+                <a href="https://www.acee-conf.org/" target="_blank">
+                    <div class="org-circle">
+                        <div class="w-12 h-12 bg-conference-gold rounded-lg flex items-center justify-center text-white font-bold text-lg">ACEE</div>
+                    </div>
+                </a>
+                <p class="font-semibold text-conference-dark text-sm">ACEE</p>
+            </div>
+            
+            <!-- NSET -->
+            <div class="text-center">
+                <p class="text-xs font-semibold text-purple-600 mb-2 uppercase tracking-wide">Host</p>
+                <a href="https://www.nset.org.np/" target="_blank">
+                    <div class="org-circle">
+                        <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">NSET</div>
+                    </div>
+                </a>
+                <p class="font-semibold text-conference-dark text-sm">NSET</p>
+            </div>
+            
+            <!-- CSI -->
+            <div class="text-center">
+                <p class="text-xs font-semibold text-red-600 mb-2 uppercase tracking-wide">Title Sponsor</p>
+                <a href="https://www.csiamerica.com/" target="_blank">
+                    <div class="org-circle">
+                        <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">CSI</div>
+                    </div>
+                </a>
+                <p class="font-semibold text-conference-dark text-sm">Computers & Structures</p>
+            </div>
+            
+            <!-- CSI Bangkok -->
+            <div class="text-center">
+                <p class="text-xs font-semibold text-teal-600 mb-2 uppercase tracking-wide">Title Sponsor</p>
+                <a href="https://csibangkok.com/" target="_blank">
+                    <div class="org-circle">
+                        <div class="w-12 h-12 bg-teal-500 rounded-lg flex items-center justify-center text-white font-bold text-xs">CSI-BKK</div>
+                    </div>
+                </a>
+                <p class="font-semibold text-conference-dark text-sm">CSI-Bangkok</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Keynote Speakers Section - 6 in Grid -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-center text-3xl font-bold text-conference-dark mb-2">Keynote Speakers</h2>
+        <p class="text-center text-gray-600 mb-10">World-renowned experts sharing insights on earthquake engineering</p>
+        
+        <div class="keynote-grid">
+            <!-- Speaker 1: Dr. Kimiro Meguro -->
+            <div class="keynote-card">
+                <div class="photo">
+                    <div class="initials">KM</div>
+                </div>
+                <div class="info">
+                    <h3>Dr. Kimiro Meguro</h3>
+                    <p class="title">Professor</p>
+                    <p class="affiliation">The University of Tokyo, Japan</p>
+                    <div class="links">
+                        <a href="#">Bio</a>
+                        <a href="#">Abstract</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Speaker 2: Prof. CVR Murty -->
+            <div class="keynote-card">
+                <div class="photo" style="background: linear-gradient(135deg, #00c853, #69f0ae);">
+                    <div class="initials">CM</div>
+                </div>
+                <div class="info">
+                    <h3>Prof. CVR Murty</h3>
+                    <p class="title">Professor, Civil Engineering</p>
+                    <p class="affiliation">IIT Madras, India</p>
+                    <div class="links">
+                        <a href="#">Bio</a>
+                        <a href="#">Abstract</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Speaker 3: Prof. Pennung Warnitchai -->
+            <div class="keynote-card">
+                <div class="photo" style="background: linear-gradient(135deg, #7b1fa2, #ba68c8);">
+                    <div class="initials">PW</div>
+                </div>
+                <div class="info">
+                    <h3>Prof. Pennung Warnitchai</h3>
+                    <p class="title">Chair, Structural Engineering</p>
+                    <p class="affiliation">Asian Institute of Technology</p>
+                    <div class="links">
+                        <a href="#">Bio</a>
+                        <a href="#">Abstract</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Speaker 4: Dr. Susan Hough -->
+            <div class="keynote-card">
+                <div class="photo" style="background: linear-gradient(135deg, #c62828, #ef5350);">
+                    <div class="initials">SH</div>
+                </div>
+                <div class="info">
+                    <h3>Dr. Susan Hough</h3>
+                    <p class="title">Seismologist, USGS</p>
+                    <p class="affiliation">Pasadena, CA, USA</p>
+                    <div class="links">
+                        <a href="#">Bio</a>
+                        <a href="#">Abstract</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Speaker 5: Dr. R.K. Pandey -->
+            <div class="keynote-card">
+                <div class="photo" style="background: linear-gradient(135deg, #00897b, #4db6ac);">
+                    <div class="initials">RP</div>
+                </div>
+                <div class="info">
+                    <h3>Dr. R.K. Pandey</h3>
+                    <p class="title">Professor</p>
+                    <p class="affiliation">Tribhuvan University, Nepal</p>
+                    <div class="links">
+                        <a href="#">Bio</a>
+                        <a href="#">Abstract</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Speaker 6: Dr. James L. Lin -->
+            <div class="keynote-card">
+                <div class="photo" style="background: linear-gradient(135deg, #f57c00, #ffb74d);">
+                    <div class="initials">JL</div>
+                </div>
+                <div class="info">
+                    <h3>Dr. James L. Lin</h3>
+                    <p class="title">Professor</p>
+                    <p class="affiliation">National Taiwan University</p>
+                    <div class="links">
+                        <a href="#">Bio</a>
+                        <a href="#">Abstract</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Invited Speakers Carousel -->
+<section class="py-12 bg-gradient-to-r from-gray-50 to-blue-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-center text-3xl font-bold text-conference-dark mb-2">Invited Speakers</h2>
+        <p class="text-center text-gray-600 mb-8">Distinguished experts from around the world</p>
+        
+        <div class="invited-carousel-container">
+            <div class="invited-carousel" id="invitedCarousel">
+                <!-- Set 1 -->
+                <div class="invited-speaker-card">
+                    <div class="photo"><div class="initials">YT</div></div>
+                    <div class="info">
+                        <h4>Dr. Y. Tanaka</h4>
+                        <p>Kyoto University, Japan</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #e91e63, #f48fb1);"><div class="initials">SK</div></div>
+                    <div class="info">
+                        <h4>Dr. S. Khan</h4>
+                        <p>IIT Delhi, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #3f51b5, #7986cb);"><div class="initials">MC</div></div>
+                    <div class="info">
+                        <h4>Dr. M. Chen</h4>
+                        <p>Tsinghua University, China</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #ff5722, #ff8a65);"><div class="initials">BP</div></div>
+                    <div class="info">
+                        <h4>Dr. B. Park</h4>
+                        <p>Seoul National Univ., Korea</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #4caf50, #81c784);"><div class="initials">NS</div></div>
+                    <div class="info">
+                        <h4>Dr. N. Singh</h4>
+                        <p>IIT Roorkee, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #2196f3, #64b5f6);"><div class="initials">TH</div></div>
+                    <div class="info">
+                        <h4>Dr. T. Hara</h4>
+                        <p>University of Tokyo, Japan</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #9c27b0, #ba68c8);"><div class="initials">AW</div></div>
+                    <div class="info">
+                        <h4>Dr. A. Wong</h4>
+                        <p>NUS, Singapore</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #00bcd4, #4dd0e1);"><div class="initials">RL</div></div>
+                    <div class="info">
+                        <h4>Dr. R. Lee</h4>
+                        <p>KAIST, Korea</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo"><div class="initials">MK</div></div>
+                    <div class="info">
+                        <h4>Dr. M. Kumar</h4>
+                        <p>IIT Bombay, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #e91e63, #f48fb1);"><div class="initials">JW</div></div>
+                    <div class="info">
+                        <h4>Dr. J. Wang</h4>
+                        <p>Tongji University, China</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #3f51b5, #7986cb);"><div class="initials">SM</div></div>
+                    <div class="info">
+                        <h4>Dr. S. Mishra</h4>
+                        <p>IIT Kanpur, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #ff5722, #ff8a65);"><div class="initials">KH</div></div>
+                    <div class="info">
+                        <h4>Dr. K. Hayashi</h4>
+                        <p>Kyushu University, Japan</p>
+                    </div>
+                </div>
+                <!-- Duplicate set for seamless scroll -->
+                <div class="invited-speaker-card">
+                    <div class="photo"><div class="initials">YT</div></div>
+                    <div class="info">
+                        <h4>Dr. Y. Tanaka</h4>
+                        <p>Kyoto University, Japan</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #e91e63, #f48fb1);"><div class="initials">SK</div></div>
+                    <div class="info">
+                        <h4>Dr. S. Khan</h4>
+                        <p>IIT Delhi, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #3f51b5, #7986cb);"><div class="initials">MC</div></div>
+                    <div class="info">
+                        <h4>Dr. M. Chen</h4>
+                        <p>Tsinghua University, China</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #ff5722, #ff8a65);"><div class="initials">BP</div></div>
+                    <div class="info">
+                        <h4>Dr. B. Park</h4>
+                        <p>Seoul National Univ., Korea</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #4caf50, #81c784);"><div class="initials">NS</div></div>
+                    <div class="info">
+                        <h4>Dr. N. Singh</h4>
+                        <p>IIT Roorkee, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #2196f3, #64b5f6);"><div class="initials">TH</div></div>
+                    <div class="info">
+                        <h4>Dr. T. Hara</h4>
+                        <p>University of Tokyo, Japan</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #9c27b0, #ba68c8);"><div class="initials">AW</div></div>
+                    <div class="info">
+                        <h4>Dr. A. Wong</h4>
+                        <p>NUS, Singapore</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #00bcd4, #4dd0e1);"><div class="initials">RL</div></div>
+                    <div class="info">
+                        <h4>Dr. R. Lee</h4>
+                        <p>KAIST, Korea</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo"><div class="initials">MK</div></div>
+                    <div class="info">
+                        <h4>Dr. M. Kumar</h4>
+                        <p>IIT Bombay, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #e91e63, #f48fb1);"><div class="initials">JW</div></div>
+                    <div class="info">
+                        <h4>Dr. J. Wang</h4>
+                        <p>Tongji University, China</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #3f51b5, #7986cb);"><div class="initials">SM</div></div>
+                    <div class="info">
+                        <h4>Dr. S. Mishra</h4>
+                        <p>IIT Kanpur, India</p>
+                    </div>
+                </div>
+                <div class="invited-speaker-card">
+                    <div class="photo" style="background: linear-gradient(135deg, #ff5722, #ff8a65);"><div class="initials">KH</div></div>
+                    <div class="info">
+                        <h4>Dr. K. Hayashi</h4>
+                        <p>Kyushu University, Japan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/3">
+                <div class="w-48 h-48 mx-auto bg-conference-blue rounded-2xl flex items-center justify-center shadow-xl">
+                    <span class="text-white text-6xl font-bold">9A</span>
+                </div>
+            </div>
+            <div class="md:w-2/3">
+                <h2 class="text-3xl font-bold text-conference-dark mb-4">About 9ACEE</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    The Asia Conference on Earthquake Engineering (ACEE) was initiated to create a dedicated platform in Asia for dialogue and cooperation among earthquake engineering professionals. Since its inception, ACEE has served as a meeting point for advancing research, sharing lessons from damaging earthquakes, and translating new knowledge into safer buildings, infrastructure, and communities.
+                </p>
+                <a href="{% url 'schedule' %}" class="btn-primary">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="timeline-section">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-center text-3xl font-bold text-conference-dark mb-12">Important Dates</h2>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <div class="timeline-dot submission"></div>
+                    <h3>Abstract submission</h3>
+                    <p>28 February 2026</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot submission"></div>
+                    <h3>Review of abstracts & notification</h3>
+                    <p>15 March 2026</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot registration"></div>
+                    <h3>Second circular with Registration</h3>
+                    <p>20 March 2026</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot registration"></div>
+                    <h3>Submission of extended abstract <span class="text-red-600">(Extended)</span></h3>
+                    <p>07 April 2026</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot conference"></div>
+                    <h3>Review and Finalization</h3>
+                    <p>20 April 2026</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot conference"></div>
+                    <h3>Third/Final circular</h3>
+                    <p>25 April 2026</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot conference"></div>
+                    <h3>Presentation files deadline</h3>
+                    <p>30 April 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Conference Prospectus Section -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-2/3">
+                <h2 class="text-3xl font-bold text-conference-dark mb-4">Conference Prospectus</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Download the 9ACEE Conference Prospectus to learn more about the conference themes, 
+                    venue details, sponsorship opportunities, and important information for participants.
+                </p>
+                <a href="{% url 'downloads' %}" class="btn-primary">Download Prospectus</a>
+            </div>
+            <div class="md:w-1/3">
+                <div class="w-40 h-40 mx-auto bg-conference-gold rounded-2xl flex items-center justify-center shadow-xl">
+                    <span class="text-white text-4xl font-bold">9A</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partner & Sponsor Logos Carousel -->
+<section class="py-8 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-4 mb-4">
+        <h2 class="text-center text-xl font-bold text-conference-dark">Our Partners & Sponsors</h2>
+    </div>
+    <div class="logo-carousel-container">
+        <div class="logo-carousel">
+            <div class="logo-item">NDRRMA</div>
+            <div class="logo-item">NAST</div>
+            <div class="logo-item">ACEE</div>
+            <div class="logo-item">NSET</div>
+            <div class="logo-item">CSI America</div>
+            <div class="logo-item">CSI Bangkok</div>
+            <div class="logo-item">USGS</div>
+            <div class="logo-item">UNDP</div>
+            <div class="logo-item">World Bank</div>
+            <div class="logo-item">JICA</div>
+            <!-- Duplicate for seamless scroll -->
+            <div class="logo-item">NDRRMA</div>
+            <div class="logo-item">NAST</div>
+            <div class="logo-item">ACEE</div>
+            <div class="logo-item">NSET</div>
+            <div class="logo-item">CSI America</div>
+            <div class="logo-item">CSI Bangkok</div>
+            <div class="logo-item">USGS</div>
+            <div class="logo-item">UNDP</div>
+            <div class="logo-item">World Bank</div>
+            <div class="logo-item">JICA</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-conference-dark text-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Ready to Join Us?</h2>
+        <p class="text-lg opacity-90 mb-8">Register now to be part of the premier earthquake engineering conference in Asia</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="{% url 'registration' %}" class="btn-secondary">Register Now</a>
+            <a href="{% url 'abstract_submission' %}" class="btn-outline border-white text-white hover:bg-white hover:text-conference-dark">Submit Abstract</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Hero Slider
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slider-dot');
+let currentSlide = 0;
+let slideInterval;
+
+function showSlide(n) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+}
+
+function nextSlide() { showSlide(currentSlide + 1); }
+function startSlideShow() { slideInterval = setInterval(nextSlide, 5000); }
+function stopSlideShow() { clearInterval(slideInterval); }
+
+dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+        showSlide(index);
+        stopSlideShow();
+        startSlideShow();
+    });
+});
+
+startSlideShow();
+</script>
+{% endblock %}

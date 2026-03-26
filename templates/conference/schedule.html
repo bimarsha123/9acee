@@ -1,0 +1,378 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Daily Program Schedule - 9ACEE{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="gradient-bg py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Daily Program Schedule</h1>
+        <p class="text-xl opacity-90">November 20-22, 2026 | Kathmandu, Nepal</p>
+    </div>
+</section>
+
+<!-- Schedule Navigation -->
+<section class="py-8 bg-white border-b sticky top-20 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-center space-x-4">
+            <button onclick="showDay(1)" id="day1-btn" class="day-btn px-6 py-3 rounded-lg font-semibold bg-conference-blue text-white transition-all">
+                Day 1 - Nov 20
+            </button>
+            <button onclick="showDay(2)" id="day2-btn" class="day-btn px-6 py-3 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all">
+                Day 2 - Nov 21
+            </button>
+            <button onclick="showDay(3)" id="day3-btn" class="day-btn px-6 py-3 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all">
+                Day 3 - Nov 22
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Day 1 Schedule -->
+<section id="day1" class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-conference-dark mb-2">Day 1 - November 20, 2026</h2>
+            <p class="text-gray-600 mb-8">Opening Ceremony & Keynote Sessions</p>
+            
+            <div class="space-y-4">
+                <!-- Registration -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">08:00</span>
+                        <span class="block text-sm text-gray-500">09:00</span>
+                    </div>
+                    <div class="w-1 bg-conference-blue rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-blue-100 text-conference-blue text-xs font-semibold px-3 py-1 rounded-full mb-2">Registration</span>
+                        <h3 class="font-bold text-conference-dark">Registration & Welcome Coffee</h3>
+                        <p class="text-sm text-gray-600">Venue entrance - Collect your conference materials</p>
+                    </div>
+                </div>
+                
+                <!-- Opening Ceremony -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">09:00</span>
+                        <span class="block text-sm text-gray-500">10:00</span>
+                    </div>
+                    <div class="w-1 bg-conference-gold rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-amber-100 text-conference-gold text-xs font-semibold px-3 py-1 rounded-full mb-2">Ceremony</span>
+                        <h3 class="font-bold text-conference-dark">Opening Ceremony</h3>
+                        <p class="text-sm text-gray-600">Welcome address by organizers and dignitaries</p>
+                    </div>
+                </div>
+                
+                <!-- Keynote 1 -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-conference-blue">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">10:00</span>
+                        <span class="block text-sm text-gray-500">11:00</span>
+                    </div>
+                    <div class="w-1 bg-conference-blue rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-conference-blue text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Keynote</span>
+                        <h3 class="font-bold text-conference-dark">Keynote Lecture 1</h3>
+                        <p class="text-sm text-gray-600 mb-2">Dr. Kimiro Meguro - The University of Tokyo, Japan</p>
+                        <p class="text-sm text-gray-500 italic">"Advances in Earthquake Disaster Mitigation Technology"</p>
+                    </div>
+                </div>
+                
+                <!-- Tea Break -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">11:00</span>
+                        <span class="block text-sm text-gray-500">11:30</span>
+                    </div>
+                    <div class="w-1 bg-gray-300 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Break</span>
+                        <h3 class="font-bold text-conference-dark">Tea Break</h3>
+                        <p class="text-sm text-gray-600">Networking opportunity</p>
+                    </div>
+                </div>
+                
+                <!-- Technical Session 1 -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-green-500">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">11:30</span>
+                        <span class="block text-sm text-gray-500">13:00</span>
+                    </div>
+                    <div class="w-1 bg-green-500 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-green-100 text-green-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Technical Session</span>
+                        <h3 class="font-bold text-conference-dark">Session A: Seismology & Seismic Hazard</h3>
+                        <p class="text-sm text-gray-600">5 paper presentations - Hall A</p>
+                    </div>
+                </div>
+                
+                <!-- Lunch -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">13:00</span>
+                        <span class="block text-sm text-gray-500">14:30</span>
+                    </div>
+                    <div class="w-1 bg-gray-300 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Lunch</span>
+                        <h3 class="font-bold text-conference-dark">Lunch Break</h3>
+                        <p class="text-sm text-gray-600">Conference lunch and networking</p>
+                    </div>
+                </div>
+                
+                <!-- Keynote 2 -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-conference-blue">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">14:30</span>
+                        <span class="block text-sm text-gray-500">15:30</span>
+                    </div>
+                    <div class="w-1 bg-conference-blue rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-conference-blue text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Keynote</span>
+                        <h3 class="font-bold text-conference-dark">Keynote Lecture 2</h3>
+                        <p class="text-sm text-gray-600 mb-2">Dr. James L. Lin - National Taiwan University</p>
+                        <p class="text-sm text-gray-500 italic">"Recent Developments in Seismic Design Codes"</p>
+                    </div>
+                </div>
+                
+                <!-- Technical Sessions -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-green-500">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">15:30</span>
+                        <span class="block text-sm text-gray-500">17:30</span>
+                    </div>
+                    <div class="w-1 bg-green-500 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-green-100 text-green-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Technical Sessions</span>
+                        <h3 class="font-bold text-conference-dark">Parallel Sessions</h3>
+                        <p class="text-sm text-gray-600">Session B: Structural Engineering (Hall A)</p>
+                        <p class="text-sm text-gray-600">Session C: Geotechnical Engineering (Hall B)</p>
+                    </div>
+                </div>
+                
+                <!-- Welcome Reception -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-purple-500">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">18:00</span>
+                        <span class="block text-sm text-gray-500">20:00</span>
+                    </div>
+                    <div class="w-1 bg-purple-500 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-purple-100 text-purple-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Networking</span>
+                        <h3 class="font-bold text-conference-dark">Welcome Reception</h3>
+                        <p class="text-sm text-gray-600">Evening networking event with cultural program</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Day 2 Schedule -->
+<section id="day2" class="py-16 bg-gray-50 hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-conference-dark mb-2">Day 2 - November 21, 2026</h2>
+            <p class="text-gray-600 mb-8">Technical Sessions & Workshops</p>
+            
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">08:30</span>
+                        <span class="block text-sm text-gray-500">09:00</span>
+                    </div>
+                    <div class="w-1 bg-conference-blue rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-blue-100 text-conference-blue text-xs font-semibold px-3 py-1 rounded-full mb-2">Morning</span>
+                        <h3 class="font-bold text-conference-dark">Morning Tea & Registration</h3>
+                        <p class="text-sm text-gray-600">Start of Day 2</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-conference-blue">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">09:00</span>
+                        <span class="block text-sm text-gray-500">10:00</span>
+                    </div>
+                    <div class="w-1 bg-conference-blue rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-conference-blue text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Keynote</span>
+                        <h3 class="font-bold text-conference-dark">Keynote Lecture 3</h3>
+                        <p class="text-sm text-gray-600 mb-2">Dr. Anil K. Singh - IIT Roorkee, India</p>
+                        <p class="text-sm text-gray-500 italic">"Seismic Risk Assessment in South Asia"</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-green-500">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">10:00</span>
+                        <span class="block text-sm text-gray-500">13:00</span>
+                    </div>
+                    <div class="w-1 bg-green-500 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-green-100 text-green-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Technical Sessions</span>
+                        <h3 class="font-bold text-conference-dark">Parallel Technical Sessions</h3>
+                        <p class="text-sm text-gray-600">Session D: Risk Assessment (Hall A)</p>
+                        <p class="text-sm text-gray-600">Session E: Disaster Management (Hall B)</p>
+                        <p class="text-sm text-gray-600">Session F: Building Codes (Hall C)</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">13:00</span>
+                        <span class="block text-sm text-gray-500">14:30</span>
+                    </div>
+                    <div class="w-1 bg-gray-300 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Lunch</span>
+                        <h3 class="font-bold text-conference-dark">Lunch Break</h3>
+                        <p class="text-sm text-gray-600">Conference lunch</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-conference-gold">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">14:30</span>
+                        <span class="block text-sm text-gray-500">17:30</span>
+                    </div>
+                    <div class="w-1 bg-conference-gold rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-amber-100 text-conference-gold text-xs font-semibold px-3 py-1 rounded-full mb-2">Workshop</span>
+                        <h3 class="font-bold text-conference-dark">Workshop Sessions</h3>
+                        <p class="text-sm text-gray-600">Hands-on workshops on latest tools and techniques</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-red-500">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">18:00</span>
+                        <span class="block text-sm text-gray-500">21:00</span>
+                    </div>
+                    <div class="w-1 bg-red-500 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-red-100 text-red-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Social</span>
+                        <h3 class="font-bold text-conference-dark">Conference Dinner</h3>
+                        <p class="text-sm text-gray-600">Gala dinner with cultural performances</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Day 3 Schedule -->
+<section id="day3" class="py-16 bg-gray-50 hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-conference-dark mb-2">Day 3 - November 22, 2026</h2>
+            <p class="text-gray-600 mb-8">Closing Sessions & Field Trip</p>
+            
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">08:30</span>
+                        <span class="block text-sm text-gray-500">09:00</span>
+                    </div>
+                    <div class="w-1 bg-conference-blue rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-blue-100 text-conference-blue text-xs font-semibold px-3 py-1 rounded-full mb-2">Morning</span>
+                        <h3 class="font-bold text-conference-dark">Morning Tea</h3>
+                        <p class="text-sm text-gray-600">Start of Day 3</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-conference-blue">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">09:00</span>
+                        <span class="block text-sm text-gray-500">10:00</span>
+                    </div>
+                    <div class="w-1 bg-conference-blue rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-conference-blue text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Keynote</span>
+                        <h3 class="font-bold text-conference-dark">Keynote Lecture 4</h3>
+                        <p class="text-sm text-gray-600 mb-2">Dr. R. K. Pandey - Tribhuvan University, Nepal</p>
+                        <p class="text-sm text-gray-500 italic">"Post-Gorkha Earthquake Reconstruction Lessons"</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-green-500">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">10:00</span>
+                        <span class="block text-sm text-gray-500">12:00</span>
+                    </div>
+                    <div class="w-1 bg-green-500 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-green-100 text-green-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Panel</span>
+                        <h3 class="font-bold text-conference-dark">Panel Discussion</h3>
+                        <p class="text-sm text-gray-600">Expert panel on future of earthquake engineering in Asia</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-conference-gold">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">12:00</span>
+                        <span class="block text-sm text-gray-500">13:30</span>
+                    </div>
+                    <div class="w-1 bg-conference-gold rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-amber-100 text-conference-gold text-xs font-semibold px-3 py-1 rounded-full mb-2">Closing</span>
+                        <h3 class="font-bold text-conference-dark">Closing Ceremony & Awards</h3>
+                        <p class="text-sm text-gray-600">Best paper awards, certificates distribution</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">13:30</span>
+                        <span class="block text-sm text-gray-500">14:30</span>
+                    </div>
+                    <div class="w-1 bg-gray-300 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Lunch</span>
+                        <h3 class="font-bold text-conference-dark">Farewell Lunch</h3>
+                        <p class="text-sm text-gray-600">Conference closing lunch</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-start border-l-4 border-purple-500">
+                    <div class="w-24 flex-shrink-0 text-right pr-6">
+                        <span class="text-conference-blue font-bold">14:30</span>
+                        <span class="block text-sm text-gray-500">18:00</span>
+                    </div>
+                    <div class="w-1 bg-purple-500 rounded-full mr-6"></div>
+                    <div class="flex-1">
+                        <span class="inline-block bg-purple-100 text-purple-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">Field Trip</span>
+                        <h3 class="font-bold text-conference-dark">Field Trip (Optional)</h3>
+                        <p class="text-sm text-gray-600">Visit to earthquake affected areas and reconstruction sites</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function showDay(day) {
+    // Hide all days
+    document.getElementById('day1').classList.add('hidden');
+    document.getElementById('day2').classList.add('hidden');
+    document.getElementById('day3').classList.add('hidden');
+    
+    // Reset all buttons
+    document.getElementById('day1-btn').classList.remove('bg-conference-blue', 'text-white');
+    document.getElementById('day1-btn').classList.add('bg-gray-200', 'text-gray-700');
+    document.getElementById('day2-btn').classList.remove('bg-conference-blue', 'text-white');
+    document.getElementById('day2-btn').classList.add('bg-gray-200', 'text-gray-700');
+    document.getElementById('day3-btn').classList.remove('bg-conference-blue', 'text-white');
+    document.getElementById('day3-btn').classList.add('bg-gray-200', 'text-gray-700');
+    
+    // Show selected day and highlight button
+    document.getElementById('day' + day).classList.remove('hidden');
+    document.getElementById('day' + day + '-btn').classList.remove('bg-gray-200', 'text-gray-700');
+    document.getElementById('day' + day + '-btn').classList.add('bg-conference-blue', 'text-white');
+}
+</script>
+{% endblock %}
